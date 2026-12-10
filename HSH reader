@@ -1,0 +1,21 @@
+import hashlib
+def read_hash(file_path):
+    sha256 = hashlib.sha256()
+    with open(file_path, 'rb') as f:
+        while True :
+            data = f.read(65536)  # Read in 64KB chunks
+            if not data:
+                break
+            sha256.update(data)
+    return sha256.hexdigest()
+file_path = input("Enter the path to the file: ")
+result = read_hash(file_path)
+print(f"The SHA-256 hash of the file is: {result}")
+original_file_path = input("Enter the path to the original file: ")
+current_file_path = read_hash("Example.txt")
+if original_file_path != current_file_path:
+    print("The files are different.")
+    print(f"The SHA-256 hash of the file is: {result}")
+else:
+    print("The files are identical.")
+    print(f"The SHA-256 hash of the file is: {result}")
